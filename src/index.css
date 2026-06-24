@@ -1,0 +1,125 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Poppins", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Poppins", "Inter", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+
+  /* Premium Light Corporate Accent & Primary Colors (sociallyconnect.in experience) */
+  --color-brand-orange: #ff6b00;         /* Primary Orange */
+  --color-brand-blue: #1d4fff;           /* Supporting Blue */
+  --color-primary-orange: #ff6b00;
+  --color-supporting-blue: #1d4fff;
+  --color-brand-blue-hover: #123acc;     /* Deep electric blue hover */
+  --color-brand-black: #111111;
+  --color-brand-dark: #1a1a1a;
+  --color-brand-slate: #ffffff;          /* Redefined to White for rounded cards */
+  --color-brand-slate-light: #ffffff;    /* Redefined to White for card bodies */
+  --color-brand-white: #ffffff;
+  --color-brand-light: #f8f9fa;          /* Sleek Light Gray backdrop */
+  --color-brand-gray: #666666;           /* Professional Core body text color */
+  --color-brand-muted: #666666;          /* Muted descriptions */
+  --color-brand-silver: #111111;         /* Mapping primary dynamic text to Dark Black (#111111) */
+  
+  /* Fallbacks to make sure other elements automatically maps the palette */
+  --color-brand-indigo: #0052ff;         /* Primary brand color becomes Blue */
+  --color-brand-purple: #0041cc;         /* Dark blue for active hover feedback */
+  --color-brand-magenta: #3b82f6;        /* Glowing premium flame highlight */
+  --color-brand-neon: #0052ff;           /* Clean stats/growth indicators */
+
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-aurora: aurora 20s linear infinite;
+  --animate-shine: shine 3s infinite linear;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-12px) rotate(1deg); }
+}
+
+@keyframes aurora {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes shine {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+/* Custom Scrollbar and High Quality Corporate Styling Reset */
+@layer base {
+  html, body {
+    background-color: #f8f9fa;
+    color: #111111;
+    font-family: var(--font-sans);
+    letter-spacing: -0.03em;
+    line-height: 1.6;
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+  }
+
+  ::selection {
+    background-color: #0052ff;
+    color: #ffffff;
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #f8f9fa;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #e5e7eb;
+    border-radius: 4px;
+    border: 1px solid #f3f4f6;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #0052ff;
+  }
+}
+
+/* Custom Light-Theme Patterns and High Class Visual Accents */
+.bg-grid-white {
+  background-size: 40px 40px;
+  background-image: 
+    linear-gradient(to right, rgba(0, 0, 0, 0.02) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 0, 0, 0.02) 1px, transparent 1px);
+}
+
+.bg-grid-light {
+  background-size: 40px 40px;
+  background-image: 
+    linear-gradient(to right, rgba(0, 82, 255, 0.02) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 82, 255, 0.02) 1px, transparent 1px);
+}
+
+.text-gradient {
+  background: linear-gradient(135deg, #111111 30%, #0052ff 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.text-gradient-neon {
+  background: linear-gradient(135deg, #0052ff 0%, #0041cc 50%, #111111 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.border-glass {
+  border-color: rgba(0, 0, 0, 0.06);
+}
+
+.bg-glass {
+  background: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.bg-aurora-glow {
+  background: linear-gradient(-45deg, #fff5eb, #fffbf7, #fdfaf6, #ffffff);
+  background-size: 400% 400%;
+}
